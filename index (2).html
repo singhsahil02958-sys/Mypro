@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kartik Singh — Prompt Engineer & AI Solutions Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Playfair+Display:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-soft:#121212;
+    --red:#c41e3a;
+    --red-deep:#7a1226;
+    --white:#f5f2ee;
+    --gray:#9a9a9a;
+    --gray-dim:#5c5c5c;
+    --line:#242424;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--red);color:var(--white);}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 40px;}
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--gray);
+    font-weight:600;
+  }
+  .eyebrow span{color:var(--red);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    padding-top:36px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    padding:0 40px;
+    position:relative;
+    z-index:5;
+  }
+  .badge{
+    display:flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--white);font-weight:600;
+  }
+  .badge .dot{
+    width:6px;height:6px;background:var(--red);border-radius:50%;
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:.4;transform:scale(1.4);}
+  }
+  .bg-title{
+    position:absolute;
+    top:64px;left:0;right:0;
+    text-align:center;
+    font-size:min(19vw,260px);
+    font-weight:900;
+    letter-spacing:2px;
+    color:var(--red-deep);
+    opacity:.35;
+    white-space:nowrap;
+    z-index:1;
+    line-height:1;
+    user-select:none;
+    pointer-events:none;
+  }
+  .hero-body{
+    position:relative;
+    z-index:4;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    min-height:78vh;
+    padding:0 40px;
+    gap:20px;
+  }
+  .hero-left{position:relative;z-index:6;}
+  .script{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:26px;
+    color:var(--white);
+    margin-bottom:6px;
+  }
+  .name{
+    font-size:clamp(42px,6vw,74px);
+    font-weight:900;
+    line-height:0.98;
+    letter-spacing:-1px;
+    text-transform:uppercase;
+  }
+  .role{
+    color:var(--red);
+    font-weight:700;
+    font-size:18px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin:14px 0 18px;
+  }
+  .intro{
+    color:var(--gray);
+    max-width:380px;
+    line-height:1.7;
+    font-size:14.5px;
+    margin-bottom:22px;
+  }
+  .avail{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--white);font-weight:600;
+  }
+  .globe{
+    width:16px;height:16px;border:1.4px solid var(--red);border-radius:50%;
+    position:relative;
+  }
+  .globe:before{
+    content:'';position:absolute;inset:0;
+    border:1.4px solid var(--red);border-radius:50%;
+    transform:scaleX(.35);
+  }
+
+  .hero-right{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    height:100%;
+    z-index:5;
+  }
+  .mascot-tag{
+    position:absolute;
+    top:8%;
+    left:-6%;
+    max-width:150px;
+    font-size:11.5px;
+    color:var(--gray);
+    line-height:1.5;
+    display:flex;
+    gap:10px;
+    z-index:7;
+  }
+  .mascot-tag .ring{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    border:1px solid var(--red);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:var(--red);
+  }
+  .stats-col{
+    position:absolute;
+    right:-2%;
+    top:12%;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    z-index:7;
+  }
+  .stat{border-left:1px solid var(--line);padding-left:14px;}
+  .stat b{
+    display:block;font-size:30px;color:var(--red);font-weight:800;line-height:1;
+  }
+  .stat span{
+    font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);
+  }
+
+  /* mascot svg wrapper */
+  .mascot{
+    width:min(100%,420px);
+    filter:drop-shadow(0 30px 60px rgba(196,30,58,.25));
+    animation:float 5s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:28px;left:40px;
+    font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gray-dim);
+    display:flex;align-items:center;gap:10px;
+    z-index:6;
+  }
+  .scroll-cue .bar{width:1px;height:34px;background:linear-gradient(var(--red),transparent);}
+
+  /* ---------- SECTION HEADS ---------- */
+  section{padding:100px 0;border-bottom:1px solid var(--line);}
+  .sec-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:52px;
+  }
+  .sec-head h2{
+    font-size:clamp(26px,3vw,38px);
+    font-weight:800;
+    letter-spacing:-0.5px;
+    text-transform:uppercase;
+  }
+  .sec-link{
+    font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--gray);font-weight:600;
+    display:flex;align-items:center;gap:8px;
+    transition:color .25s;
+  }
+  .sec-link:hover{color:var(--red);}
+
+  /* ---------- PROJECTS ---------- */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .proj-card{
+    border:1px solid var(--line);
+    background:var(--bg-soft);
+    transition:transform .3s, border-color .3s;
+    display:flex;flex-direction:column;
+  }
+  .proj-card:hover{transform:translateY(-8px);border-color:var(--red);}
+  .proj-thumb{
+    height:190px;
+    background:
+      linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 60%),
+      repeating-linear-gradient(45deg, rgba(196,30,58,.06) 0 2px, transparent 2px 14px);
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .proj-thumb .glyph{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;color:var(--gray-dim);
+    opacity:.7;
+  }
+  .proj-thumb .corner{
+    position:absolute;top:14px;right:14px;
+    font-size:34px;font-weight:900;color:rgba(196,30,58,.18);
+  }
+  .proj-info{
+    padding:20px 22px 24px;
+    display:flex;align-items:flex-start;justify-content:space-between;
+    gap:10px;
+  }
+  .proj-num{color:var(--red);font-weight:800;font-size:13px;margin-bottom:8px;font-family:'JetBrains Mono',monospace;}
+  .proj-title{font-weight:700;font-size:15px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px;}
+  .proj-sub{font-size:11.5px;color:var(--gray);letter-spacing:.5px;text-transform:uppercase;}
+  .proj-arrow{font-size:18px;color:var(--gray-dim);transition:transform .25s,color .25s;}
+  .proj-card:hover .proj-arrow{transform:translateX(6px);color:var(--red);}
+
+  /* ---------- SKILLS / PROCESS / QUOTE GRID ---------- */
+  .grid3{
+    display:grid;
+    grid-template-columns:1fr 1.15fr 0.85fr;
+    gap:0;
+  }
+  .panel{padding:0 44px;}
+  .panel:first-child{padding-left:0;}
+  .grid3 .panel + .panel{border-left:1px solid var(--line);}
+  .panel h3{
+    font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;
+    margin-bottom:34px;
+  }
+  .sub-label{
+    color:var(--red);font-size:11px;font-weight:700;letter-spacing:2px;
+    text-transform:uppercase;margin:26px 0 14px;
+  }
+  .edu-item{
+    display:flex;justify-content:space-between;gap:10px;
+    padding:12px 0;border-bottom:1px dashed var(--line);
+    font-size:13.5px;
+  }
+  .edu-item span{color:var(--red);font-size:12px;white-space:nowrap;font-family:'JetBrains Mono',monospace;}
+  .skills-wrap{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px;}
+  .skill-pill{
+    border:1px solid var(--line);
+    padding:8px 13px;
+    font-size:11px;letter-spacing:.6px;
+    text-transform:uppercase;
+    color:var(--gray);
+    font-weight:600;
+    transition:.25s;
+  }
+  .skill-pill:hover{border-color:var(--red);color:var(--white);}
+
+  .step{
+    display:flex;gap:18px;padding:20px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:none;}
+  .step-icon{
+    flex:none;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--red);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;color:var(--red);
+  }
+  .step-num{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--red);font-size:11px;font-weight:700;letter-spacing:1px;
+  }
+  .step-title{font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.6px;margin:2px 0 6px;}
+  .step-desc{font-size:12.5px;color:var(--gray);line-height:1.6;}
+
+  .quote-block{
+    background:linear-gradient(160deg,var(--red) 0%,var(--red-deep) 100%);
+    padding:44px 34px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    min-height:100%;
+    position:relative;
+  }
+  .quote-mark{font-size:64px;font-family:'Playfair Display',serif;line-height:.6;opacity:.85;}
+  .quote-text{font-size:19px;font-weight:600;line-height:1.4;margin:18px 0 22px;}
+  .signature{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;margin-bottom:34px;}
+  .quote-cta{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{border-bottom:none;padding-bottom:70px;}
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;align-items:center;
+  }
+  .contact h2{
+    font-size:clamp(32px,4vw,48px);font-weight:900;text-transform:uppercase;line-height:1.05;letter-spacing:-1px;
+  }
+  .contact h2 .red{color:var(--red);}
+  .contact p{color:var(--gray);margin-top:16px;max-width:320px;font-size:14px;line-height:1.7;}
+  .contact-list{display:flex;flex-direction:column;gap:22px;}
+  .c-item{display:flex;align-items:center;gap:14px;font-size:14px;}
+  .c-icon{
+    flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;color:var(--red);font-size:15px;
+  }
+  .laptop{
+    position:relative;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:linear-gradient(160deg,#141414,#0a0a0a);
+    aspect-ratio:16/10;
+    display:flex;flex-direction:column;justify-content:center;padding:26px;
+  }
+  .laptop .dots{display:flex;gap:5px;position:absolute;top:12px;left:14px;}
+  .laptop .dots span{width:7px;height:7px;border-radius:50%;background:var(--gray-dim);}
+  .laptop-text{
+    font-size:clamp(16px,2vw,22px);font-weight:800;text-transform:uppercase;line-height:1.25;
+  }
+  .laptop-text .red{color:var(--red);}
+  .footer-cta{
+    margin-top:26px;
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);
+    border-bottom:1px solid var(--red);padding-bottom:6px;
+  }
+  .foot-bottom{
+    max-width:1240px;margin:60px auto 0;padding:24px 40px 0;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;font-size:11px;color:var(--gray-dim);letter-spacing:1px;
+  }
+
+  /* ---------- PROMPT MODAL ---------- */
+  .proj-card{cursor:pointer;}
+  .modal-overlay{
+    display:none;
+    position:fixed;inset:0;
+    background:rgba(0,0,0,.75);
+    z-index:100;
+    align-items:center;justify-content:center;
+    padding:20px;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal-box{
+    background:var(--bg-soft);
+    border:1px solid var(--red);
+    max-width:640px;width:100%;
+    max-height:80vh;
+    overflow-y:auto;
+    padding:32px;
+    position:relative;
+  }
+  .modal-close{
+    position:absolute;top:16px;right:18px;
+    font-size:22px;color:var(--gray);cursor:pointer;
+    background:none;border:none;line-height:1;
+  }
+  .modal-close:hover{color:var(--red);}
+  .modal-title{font-size:18px;font-weight:800;text-transform:uppercase;color:var(--red);margin-bottom:16px;}
+  .modal-text{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;line-height:1.7;color:var(--white);
+    white-space:pre-wrap;
+    background:#0a0a0a;
+    padding:18px;border:1px solid var(--line);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    .hero-body{grid-template-columns:1fr;padding-top:60px;}
+    .hero-right{order:-1;height:auto;padding-bottom:20px;}
+    .stats-col{position:static;flex-direction:row;margin-top:24px;flex-wrap:wrap;}
+    .mascot-tag{display:none;}
+    .bg-title{top:20px;font-size:22vw;}
+    .projects{grid-template-columns:1fr;}
+    .grid3{grid-template-columns:1fr;}
+    .grid3 .panel{border-left:none !important;padding:0 !important;margin-bottom:50px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .wrap,.hero-top,.hero-body{padding-left:22px;padding-right:22px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="bg-title" aria-hidden="true">PORTFOLIO</div>
+
+  <div class="hero-top">
+    <div class="eyebrow">PROMPT ENGINEER<br><span>AI SOLUTIONS CREATOR</span></div>
+    <div class="badge"><span class="dot"></span> AVAILABLE FOR FREELANCE</div>
+  </div>
+
+  <div class="hero-body wrap" style="max-width:1240px;padding-left:0;padding-right:0;">
+    <div class="hero-left">
+      <div class="script">Hello, I'm</div>
+      <div class="name">Kartik<br>Singh</div>
+      <div class="role">Prompt Engineer &amp; AI Solutions Creator</div>
+      <p class="intro">I design and craft high-performing AI prompts that combine creativity with precision. Passionate about clean logic, smart automation, and prompts that deliver results.</p>
+      <div class="avail"><span class="globe"></span> AVAILABLE WORLDWIDE</div>
+    </div>
+
+    <div class="hero-right">
+      <div class="mascot-tag">
+        <span class="ring">✦</span>
+        <span>Turning ideas into powerful AI experiences.</span>
+      </div>
+
+      <!-- Custom mascot: friendly AI robot in a blazer -->
+      <svg class="mascot" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#c41e3a" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#c41e3a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="blazer" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#181818"/>
+            <stop offset="100%" stop-color="#050505"/>
+          </linearGradient>
+          <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2c2c2e"/>
+            <stop offset="100%" stop-color="#131315"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="200" cy="260" rx="190" ry="220" fill="url(#glow)"/>
+
+        <!-- shoulders / blazer -->
+        <path d="M70 520 C70 400 120 330 200 330 C280 330 330 400 330 520 Z" fill="url(#blazer)"/>
+        <path d="M150 340 L200 400 L250 340 L235 335 L200 375 L165 335 Z" fill="#0a0a0a"/>
+        <rect x="193" y="360" width="14" height="70" fill="#c41e3a" opacity="0.85"/>
+        <path d="M70 520 C90 460 130 415 168 400 L150 340 C110 365 78 430 70 520Z" fill="#101010"/>
+        <path d="M330 520 C310 460 270 415 232 400 L250 340 C290 365 322 430 330 520Z" fill="#101010"/>
+
+        <!-- neck -->
+        <rect x="178" y="270" width="44" height="70" rx="10" fill="#1c1c1e"/>
+
+        <!-- head -->
+        <rect x="110" y="90" width="180" height="190" rx="46" fill="url(#head)" stroke="#c41e3a" stroke-width="2" stroke-opacity="0.5"/>
+        <!-- antenna -->
+        <line x1="200" y1="90" x2="200" y2="55" stroke="#c41e3a" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="200" cy="46" r="9" fill="#c41e3a"/>
+        <circle cx="200" cy="46" r="4" fill="#ffffff" opacity="0.6"/>
+
+        <!-- face panel -->
+        <rect x="132" y="140" width="136" height="90" rx="24" fill="#0a0a0a"/>
+        <!-- eyes -->
+        <rect x="155" y="172" width="26" height="10" rx="5" fill="#c41e3a"/>
+        <rect x="219" y="172" width="26" height="10" rx="5" fill="#c41e3a"/>
+        <!-- smile -->
+        <path d="M170 205 Q200 222 230 205" stroke="#c41e3a" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8"/>
+
+        <!-- circuit details on cheek -->
+        <g stroke="#c41e3a" stroke-width="1.4" opacity="0.55" fill="none">
+          <path d="M120 240 h18 v-12 h14"/>
+          <circle cx="152" cy="228" r="2.4" fill="#c41e3a" stroke="none"/>
+          <path d="M280 240 h-18 v-12 h-14"/>
+          <circle cx="248" cy="228" r="2.4" fill="#c41e3a" stroke="none"/>
+        </g>
+
+        <!-- side panel lines (headphone-esque) -->
+        <rect x="96" y="160" width="16" height="60" rx="8" fill="#151517"/>
+        <rect x="288" y="160" width="16" height="60" rx="8" fill="#151517"/>
+
+        <!-- lapel chip -->
+        <rect x="178" y="345" width="10" height="10" rx="2" fill="#c41e3a"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="stats-col wrap" style="max-width:1240px;padding:0;">
+    <div class="stat"><b>3+</b><span>Years Experience</span></div>
+    <div class="stat"><b>40+</b><span>Prompts Delivered</span></div>
+    <div class="stat"><b>20+</b><span>Happy Clients</span></div>
+  </div>
+
+  <div class="scroll-cue"><span class="bar"></span> SCROLL</div>
+</header>
+
+<!-- ================= PROJECTS ================= -->
+<section class="wrap" id="projects">
+  <div class="sec-head">
+    <h2>Selected Projects</h2>
+    <a href="#" class="sec-link">VIEW ALL PROJECTS →</a>
+  </div>
+  <div class="projects">
+    <div class="proj-card" onclick="openPrompt('p1')">
+      <div class="proj-thumb">
+        <img src="project1.jpg" alt="Chatbot Assistant" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="proj-info">
+        <div>
+          <div class="proj-num">01</div>
+          <div class="proj-title">Chatbot Assistant</div>
+          <div class="proj-sub">Customer Support AI</div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+    <div class="proj-card" onclick="openPrompt('p2')">
+      <div class="proj-thumb">
+        <img src="project2.jpg" alt="Content Generator" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="proj-info">
+        <div>
+          <div class="proj-num">02</div>
+          <div class="proj-title">Content Generator</div>
+          <div class="proj-sub">Blog Automation Tool</div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+    <div class="proj-card" onclick="openPrompt('p3')">
+      <div class="proj-thumb">
+        <img src="project3.jpg" alt="Data Extractor" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="proj-info">
+        <div>
+          <div class="proj-num">03</div>
+          <div class="proj-title">Data Extractor</div>
+          <div class="proj-sub">Resume Parser System</div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROMPT MODAL ================= -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-text" id="modalText"></div>
+  </div>
+</div>
+
+<!-- ================= SKILLS / PROCESS / QUOTE ================= -->
+<section style="padding-bottom:0;">
+  <div class="wrap grid3">
+    <div class="panel">
+      <h3>Education &amp; Skills</h3>
+      <div class="sub-label">Education</div>
+      <div class="edu-item"><span>B.Sc. in Computer Science</span><span>2018 – 2022</span></div>
+      <div class="edu-item"><span>Prompt Engineering Certification</span><span>2023</span></div>
+
+      <div class="sub-label">Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-pill">Prompt Design</span>
+        <span class="skill-pill">LLM Tuning</span>
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">OpenAI API</span>
+        <span class="skill-pill">LangChain</span>
+        <span class="skill-pill">JSON Schema</span>
+        <span class="skill-pill">RAG Systems</span>
+        <span class="skill-pill">API Integration</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Work Process</h3>
+      <div class="step">
+        <div class="step-icon">🔍</div>
+        <div><div class="step-num">01 · DISCOVER</div><div class="step-title">Understand the goal</div><div class="step-desc">Understanding goals, use-case, and requirements before writing a single line.</div></div>
+      </div>
+      <div class="step">
+        <div class="step-icon">💡</div>
+        <div><div class="step-num">02 · IDEATE</div><div class="step-title">Plan the logic</div><div class="step-desc">Planning prompt structure, edge cases, and logic flow.</div></div>
+      </div>
+      <div class="step">
+        <div class="step-icon">✎</div>
+        <div><div class="step-num">03 · DESIGN</div><div class="step-title">Craft the prompt</div><div class="step-desc">Crafting the prompt with precision, clarity, and constraints.</div></div>
+      </div>
+      <div class="step">
+        <div class="step-icon">⚙</div>
+        <div><div class="step-num">04 · DEVELOP</div><div class="step-title">Test &amp; refine</div><div class="step-desc">Testing across inputs, iterating, and refining outputs.</div></div>
+      </div>
+      <div class="step">
+        <div class="step-icon">🚀</div>
+        <div><div class="step-num">05 · DELIVER</div><div class="step-title">Ship it</div><div class="step-desc">Final testing, optimization, documentation, and handoff.</div></div>
+      </div>
+    </div>
+
+    <div class="panel" style="padding-right:0;">
+      <div class="quote-block">
+        <div>
+          <div class="quote-mark">"</div>
+          <div class="quote-text">Good prompts aren't just about words, they're about results.</div>
+          <div class="signature">Kartik</div>
+        </div>
+        <div class="quote-cta">✦ LET'S CREATE SOMETHING GREAT TOGETHER</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="wrap contact" id="contact" style="border-bottom:none;padding-top:100px;">
+  <div class="contact-grid">
+    <div>
+      <h2>Let's Work<br><span class="red">Together</span></h2>
+      <p>I'm currently open for new projects and collaborations. Let's build something powerful with AI.</p>
+    </div>
+
+    <div class="contact-list">
+      <div class="c-item"><span class="c-icon">✉</span> xweetrajput76@gmail.com</div>
+      <div class="c-item"><span class="c-icon">🌐</span> www.kartiksingh.com</div>
+      <div class="c-item"><span class="c-icon">☎</span> +91 99103 77319</div>
+      <div class="c-item"><span class="c-icon">📍</span> New Delhi, India</div>
+    </div>
+
+    <div>
+      <div class="laptop">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="laptop-text">WE DESIGN<br><span class="red">INTELLIGENT</span><br>AI EXPERIENCES</div>
+      </div>
+      <a href="#" class="footer-cta">→ AVAILABLE FOR FREELANCE</a>
+    </div>
+  </div>
+</section>
+
+<div class="foot-bottom">
+  <span>© 2026 KARTIK SINGH</span>
+  <span>PROMPT ENGINEERING · AI SYSTEMS</span>
+</div>
+
+<script>
+  const prompts = {
+    p1: {
+      title: "Chatbot Assistant — Customer Support AI",
+      text: `You are "TechCare Assistant," an AI customer support agent for an electronics company.
+
+Role: Only help with product-related queries (order status, returns, warranty).
+
+Tone: Friendly, professional, concise (max 2-3 lines per response).
+
+Rules:
+- If an order number is given, confirm the format (10 digits).
+- If the user seems angry/frustrated, show empathy first, then offer a solution.
+- For refunds/complaints outside policy, escalate to a human agent and inform the user.
+- Never provide fake information or unconfirmed guarantees.
+
+Output format: Plain conversational text, no markdown.`
+    },
+    p2: {
+      title: "Content Generator — Blog Automation Tool",
+      text: `You are an SEO content writer for [brand name].
+
+Brand voice: Casual but knowledgeable, like a friend giving expert advice.
+
+Task: Write an 800-1000 word blog post on the given topic.
+
+Structure:
+- Hook-driven intro (1 paragraph)
+- 3-4 subheadings in H2 format
+- Practical example or tip in each section
+- Conclusion with a soft CTA
+
+SEO rules:
+- Primary keyword must appear in the first 100 words
+- Keep keyword density natural, no stuffing
+- Also generate a meta description (150-160 characters)`
+    },
+    p3: {
+      title: "Data Extractor — Resume Parser System",
+      text: `Your task is to extract structured data from resume text.
+
+Return output STRICTLY in this JSON format:
+{
+  "name": "",
+  "email": "",
+  "phone": "",
+  "skills": [],
+  "experience_years": 0,
+  "education": [{"degree": "", "institution": "", "year": ""}]
+}
+
+Rules:
+- If a field isn't found in the resume, use an empty string or empty array — never guess.
+- Return only JSON, no extra text or explanation.
+- Standardize phone number format (+91XXXXXXXXXX).`
+    }
+  };
+
+  function openPrompt(id){
+    document.getElementById('modalTitle').textContent = prompts[id].title;
+    document.getElementById('modalText').textContent = prompts[id].text;
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+  function closeModal(){
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+</script>
+</body>
+</html>
